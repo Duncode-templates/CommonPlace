@@ -50,24 +50,24 @@ export function NotebookSection({
   };
 
   return (
-    <section id="notebook" className="py-14 border-t border-hairline">
+    <section id="notebook" className="py-14 bg-surface border-b border-hairline">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-hairline">
           <div>
             <p className="text-xs font-medium text-ink-subtle mb-2">
               03. Personal Archive · Stored Locally in Browser
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-ink tracking-[-0.025em]">
               Your Commonplace Notebook
             </h2>
           </div>
 
           {items.length > 0 && (
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={handleExportMarkdown}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium bg-surface border border-hairline text-ink hover:bg-surface-subtle rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold bg-canvas border border-hairline text-ink hover:bg-surface-subtle rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Export Markdown</span>
@@ -75,7 +75,7 @@ export function NotebookSection({
               <button
                 type="button"
                 onClick={onClearAll}
-                className="px-3.5 py-2 text-xs font-medium text-ink-muted hover:text-ink border border-hairline bg-surface hover:bg-surface-subtle rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="px-3.5 py-2 text-xs font-semibold text-ink-muted hover:text-ink border border-hairline bg-canvas hover:bg-surface-subtle rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Clear All
               </button>
@@ -84,12 +84,12 @@ export function NotebookSection({
         </div>
 
         {items.length === 0 ? (
-          <div className="mt-8 p-10 bg-surface border border-hairline rounded-md text-center">
-            <h3 className="font-serif text-xl font-medium text-ink">
+          <div className="mt-8 p-10 bg-canvas border border-hairline rounded-2xl text-center">
+            <h3 className="text-lg font-semibold text-ink">
               Your notebook is open and ready
             </h3>
             <p className="mt-2 text-sm text-ink-muted max-w-lg mx-auto leading-relaxed">
-              Bookmark any Wikipedia fact, historical milestone, dictionary word, artwork, or country above to collect a personal archive of curiosities.
+              Save any Wikipedia fact, historical milestone, dictionary word, artwork, or country above to build a personal archive of curiosities.
             </p>
           </div>
         ) : (
@@ -97,12 +97,12 @@ export function NotebookSection({
             {items.map((item) => (
               <article
                 key={item.id}
-                className="bg-surface border border-hairline rounded-md p-6 flex flex-col justify-between"
+                className="bg-canvas border border-hairline rounded-2xl p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 text-xs text-ink-subtle">
                     <div className="flex items-center gap-2 truncate">
-                      <span className="font-medium text-lapis">{KIND_LABELS[item.kind]}</span>
+                      <span className="font-semibold text-lapis">{KIND_LABELS[item.kind]}</span>
                       {item.subtitle && (
                         <>
                           <span aria-hidden="true">·</span>
@@ -118,7 +118,7 @@ export function NotebookSection({
                     </span>
                   </div>
 
-                  <h3 className="mt-2 font-serif text-xl font-semibold text-ink leading-snug">
+                  <h3 className="mt-2 text-lg font-bold tracking-tight text-ink leading-snug">
                     {item.title}
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-ink-muted line-clamp-4">
@@ -132,7 +132,7 @@ export function NotebookSection({
                       <button
                         type="button"
                         onClick={() => onOpenDeepDive(item.title)}
-                        className="text-xs font-medium text-ink hover:underline cursor-pointer"
+                        className="text-xs font-semibold text-ink hover:underline cursor-pointer"
                       >
                         Read full extract
                       </button>
@@ -142,7 +142,7 @@ export function NotebookSection({
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted hover:text-ink"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-ink-muted hover:text-ink"
                       >
                         <span>Source</span>
                         <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -154,7 +154,7 @@ export function NotebookSection({
                     type="button"
                     onClick={() => onRemove(item.id)}
                     aria-label={`Remove ${item.title} from notebook`}
-                    className="inline-flex items-center gap-1 text-xs text-ink-subtle hover:text-ink cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-ink-subtle hover:text-ink cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Remove</span>

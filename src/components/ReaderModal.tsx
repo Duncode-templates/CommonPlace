@@ -44,16 +44,16 @@ export function ReaderModal({ isOpen, article, isLoading, error, onClose }: Read
         }
       }}
     >
-      <div className="bg-canvas border border-hairline rounded-md w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden shadow-xl">
-        <div className="px-6 py-4 bg-surface border-b border-hairline flex items-center justify-between gap-4">
-          <span className="text-xs font-medium text-ink-subtle">
+      <div className="bg-surface border border-hairline rounded-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+        <div className="px-6 py-4 bg-canvas border-b border-hairline flex items-center justify-between gap-4">
+          <span className="text-xs font-semibold text-ink-subtle">
             Wikipedia Extended Extract
           </span>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close reader"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink-muted hover:text-ink border border-hairline rounded-md cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-ink-muted hover:text-ink bg-surface border border-hairline rounded-lg cursor-pointer"
           >
             <X className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Close</span>
@@ -64,7 +64,7 @@ export function ReaderModal({ isOpen, article, isLoading, error, onClose }: Read
           {isLoading ? (
             <div className="space-y-4 animate-pulse">
               <div className="h-9 w-2/3 bg-surface-subtle rounded" />
-              <div className="h-56 w-full bg-surface-subtle rounded" />
+              <div className="h-56 w-full bg-surface-subtle rounded-xl" />
               <div className="h-4 w-full bg-surface-subtle rounded" />
               <div className="h-4 w-11/12 bg-surface-subtle rounded" />
               <div className="h-4 w-4/5 bg-surface-subtle rounded" />
@@ -75,7 +75,10 @@ export function ReaderModal({ isOpen, article, isLoading, error, onClose }: Read
             </div>
           ) : article ? (
             <div>
-              <h2 id="reader-modal-title" className="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight">
+              <h2
+                id="reader-modal-title"
+                className="text-2xl sm:text-3xl font-bold text-ink tracking-[-0.025em]"
+              >
                 {article.title}
               </h2>
 
@@ -85,19 +88,14 @@ export function ReaderModal({ isOpen, article, isLoading, error, onClose }: Read
                     src={article.imageUrl}
                     alt={article.title}
                     fallbackVariant="observatory"
-                    aspectClassName="aspect-[16/9]"
+                    maxHeightClassName="max-h-[420px]"
                   />
                 </div>
               )}
 
               <div className="mt-6 space-y-4 max-w-[65ch]">
                 {paragraphs.map((paragraph, idx) => (
-                  <p
-                    key={idx}
-                    className={`text-[0.96875rem] leading-[1.78] text-ink-muted ${
-                      idx === 0 ? 'editorial-dropcap' : ''
-                    }`}
-                  >
+                  <p key={idx} className="text-[0.96875rem] leading-[1.72] text-ink-muted">
                     {paragraph}
                   </p>
                 ))}
@@ -108,7 +106,7 @@ export function ReaderModal({ isOpen, article, isLoading, error, onClose }: Read
                   href={article.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-lapis text-white hover:bg-lapis-hover rounded-md transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-lapis text-white hover:bg-lapis-hover rounded-lg transition-colors"
                 >
                   <span>Continue Reading on Wikipedia</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -116,7 +114,7 @@ export function ReaderModal({ isOpen, article, isLoading, error, onClose }: Read
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 text-xs font-medium text-ink-muted hover:text-ink border border-hairline bg-surface rounded-md cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-ink-muted hover:text-ink border border-hairline bg-canvas rounded-lg cursor-pointer"
                 >
                   Done Reading
                 </button>

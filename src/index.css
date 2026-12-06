@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-logo: "Grand Hotel", cursive;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-canvas: #FAF9F6;
+  --color-canvas: #F5F5F7;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #F3F2EE;
-  --color-ink: #18181B;
-  --color-ink-muted: #52525B;
+  --color-surface-subtle: #EFEFF3;
+  --color-ink: #111113;
+  --color-ink-muted: #4E4E56;
   --color-ink-subtle: #71717A;
-  --color-lapis: #1E3A8A;
-  --color-lapis-hover: #172554;
-  --color-hairline: #E4E4E7;
+  --color-lapis: #0265DC;
+  --color-lapis-hover: #0050B5;
+  --color-hairline: #E3E3E8;
 }
 
 @layer base {
@@ -44,13 +44,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-.editorial-dropcap::first-letter {
-  font-family: var(--font-serif);
-  font-size: 3.35rem;
-  font-weight: 600;
-  line-height: 0.85;
-  float: left;
-  margin-right: 0.65rem;
-  margin-top: 0.2rem;
-  color: var(--color-ink);
+.studio-dot-grid {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(#D8D8E0 1px, transparent 1px);
+  background-size: 20px 20px;
 }

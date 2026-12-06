@@ -208,6 +208,7 @@ export async function fetchRandomWikipediaFact(topic: FactTopic = 'all'): Promis
     for (let attempt = 0; attempt < 4; attempt++) {
       const res = await fetch('https://en.wikipedia.org/api/rest_v1/page/random/summary', {
         headers: { Accept: 'application/json' },
+        cache: 'no-store',
       });
       if (!res.ok) {
         throw new Error('Wikipedia random fact request failed.');

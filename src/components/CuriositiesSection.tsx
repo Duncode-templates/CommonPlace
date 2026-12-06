@@ -70,30 +70,30 @@ export function CuriositiesSection({
   };
 
   return (
-    <section id="curiosities" className="py-14 border-t border-hairline">
+    <section id="curiosities" className="studio-dot-grid py-14 border-b border-hairline">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="pb-6 border-b border-hairline">
           <p className="text-xs font-medium text-ink-subtle mb-2">
-            02. Cabinet of Curiosities · Live Multi-Source APIs
+            02. Multi-Source Discovery · Live Public APIs
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight text-balance">
+          <h2 className="text-2xl sm:text-3xl font-bold text-ink tracking-[-0.025em] text-balance">
             Language, Museum Art &amp; World Atlas
           </h2>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-          {/* Column 1: Free Dictionary API Lexicon */}
-          <div className="bg-surface border border-hairline rounded-md p-6 flex flex-col justify-between">
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          {/* Inspector Card 1: Free Dictionary API Lexicon */}
+          <div className="bg-surface border border-hairline rounded-2xl shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
-                <span className="text-xs font-medium text-ink-subtle">
+                <span className="text-xs font-semibold text-ink-subtle">
                   Lexicon · Dictionary API
                 </span>
                 <button
                   type="button"
                   onClick={onNextWord}
                   disabled={lexiconLoading}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink hover:bg-surface-subtle border border-hairline rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-ink bg-canvas hover:bg-surface-subtle border border-hairline rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <RefreshCw className={`w-3 h-3 ${lexiconLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
                   <span>Next Word</span>
@@ -110,12 +110,12 @@ export function CuriositiesSection({
                   value={wordQuery}
                   onChange={(e) => setWordQuery(e.target.value)}
                   placeholder="Look up any word..."
-                  className="w-full min-w-0 px-3 py-2 text-sm bg-canvas border border-hairline rounded-md text-ink placeholder:text-ink-subtle focus:outline-none focus:border-lapis"
+                  className="w-full min-w-0 px-3 py-2 text-sm bg-canvas border border-hairline rounded-lg text-ink placeholder:text-ink-subtle focus:outline-none focus:border-lapis"
                 />
                 <button
                   type="submit"
                   aria-label="Search word"
-                  className="px-3 py-2 bg-surface-subtle hover:bg-hairline text-ink border border-hairline rounded-md transition-colors cursor-pointer shrink-0"
+                  className="px-3 py-2 bg-canvas hover:bg-surface-subtle text-ink border border-hairline rounded-lg transition-colors cursor-pointer shrink-0"
                 >
                   <Search className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -126,14 +126,14 @@ export function CuriositiesSection({
               ) : lexicon ? (
                 <div className={`mt-6 transition-opacity duration-150 ${lexiconLoading ? 'opacity-50' : 'opacity-100'}`}>
                   <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-serif text-3xl font-semibold text-ink capitalize">
+                    <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink capitalize">
                       {lexicon.word}
                     </h3>
                     <button
                       type="button"
                       onClick={handlePronounce}
                       aria-label={`Pronounce ${lexicon.word}`}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-lapis hover:bg-lapis/8 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-lapis hover:bg-lapis/8 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Listen</span>
@@ -143,7 +143,7 @@ export function CuriositiesSection({
                   <div className="mt-1.5 flex items-center gap-2 text-xs text-ink-subtle">
                     {lexicon.phonetic && <span className="font-mono">{lexicon.phonetic}</span>}
                     {lexicon.phonetic && <span aria-hidden="true">·</span>}
-                    <span className="italic font-serif text-sm text-ink-muted">{lexicon.partOfSpeech}</span>
+                    <span className="italic text-sm text-ink-muted">{lexicon.partOfSpeech}</span>
                   </div>
 
                   <p className="mt-4 text-sm sm:text-[0.9375rem] leading-relaxed text-ink">
@@ -151,7 +151,7 @@ export function CuriositiesSection({
                   </p>
 
                   {lexicon.example && (
-                    <p className="mt-3 pt-3 border-t border-hairline text-xs italic font-serif leading-relaxed text-ink-muted">
+                    <p className="mt-3 pt-3 border-t border-hairline text-xs italic leading-relaxed text-ink-muted">
                       &ldquo;{lexicon.example}&rdquo;
                     </p>
                   )}
@@ -164,7 +164,7 @@ export function CuriositiesSection({
                           <button
                             type="button"
                             onClick={() => onLookupWord(syn)}
-                            className="text-lapis hover:underline cursor-pointer"
+                            className="font-medium text-lapis hover:underline cursor-pointer"
                           >
                             {syn}
                           </button>
@@ -188,7 +188,7 @@ export function CuriositiesSection({
                 <button
                   type="button"
                   onClick={() => onOpenDeepDive(lexicon.word)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-ink cursor-pointer"
                 >
                   <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Wikipedia context</span>
@@ -196,10 +196,10 @@ export function CuriositiesSection({
                 <button
                   type="button"
                   onClick={() => onSaveWord(lexicon)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     savedIds.has(`word-${lexicon.word}`)
                       ? 'border-lapis text-lapis bg-lapis/8'
-                      : 'border-hairline text-ink hover:bg-surface-subtle'
+                      : 'border-hairline text-ink bg-canvas hover:bg-surface-subtle'
                   }`}
                 >
                   <Bookmark className={`w-3.5 h-3.5 ${savedIds.has(`word-${lexicon.word}`) ? 'fill-current' : ''}`} aria-hidden="true" />
@@ -209,18 +209,18 @@ export function CuriositiesSection({
             )}
           </div>
 
-          {/* Column 2: Art Institute of Chicago API */}
-          <div className="bg-surface border border-hairline rounded-md p-6 flex flex-col justify-between">
+          {/* Inspector Card 2: Art Institute of Chicago API */}
+          <div className="bg-surface border border-hairline rounded-2xl shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
-                <span className="text-xs font-medium text-ink-subtle">
+                <span className="text-xs font-semibold text-ink-subtle">
                   Archive · Art Institute of Chicago
                 </span>
                 <button
                   type="button"
                   onClick={onNextArtwork}
                   disabled={artworkLoading}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink hover:bg-surface-subtle border border-hairline rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-ink bg-canvas hover:bg-surface-subtle border border-hairline rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <RefreshCw className={`w-3 h-3 ${artworkLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
                   <span>Next Artwork</span>
@@ -235,17 +235,17 @@ export function CuriositiesSection({
                     src={artwork.imageUrl}
                     alt={artwork.title}
                     fallbackVariant="cabinet"
-                    aspectClassName="aspect-[4/3]"
+                    maxHeightClassName="max-h-[360px]"
                   />
 
-                  <h3 className="mt-4 font-serif text-xl font-semibold text-ink leading-snug line-clamp-2">
+                  <h3 className="mt-4 text-lg font-bold tracking-tight text-ink leading-snug line-clamp-2">
                     {artwork.title}
                   </h3>
 
                   <dl className="mt-4 divide-y divide-hairline border-y border-hairline text-xs">
                     <div className="py-2 flex justify-between gap-4">
                       <dt className="text-ink-subtle shrink-0">Maker</dt>
-                      <dd className="text-ink text-right truncate">{artwork.artistDisplay}</dd>
+                      <dd className="text-ink font-medium text-right truncate">{artwork.artistDisplay}</dd>
                     </div>
                     <div className="py-2 flex justify-between gap-4">
                       <dt className="text-ink-subtle shrink-0">Date</dt>
@@ -263,7 +263,7 @@ export function CuriositiesSection({
                 </div>
               ) : (
                 <div className="mt-5 space-y-3 animate-pulse">
-                  <div className="aspect-[4/3] bg-surface-subtle rounded-md" />
+                  <div className="aspect-[4/3] bg-surface-subtle rounded-xl" />
                   <div className="h-6 w-3/4 bg-surface-subtle rounded" />
                   <div className="h-24 w-full bg-surface-subtle rounded" />
                 </div>
@@ -276,7 +276,7 @@ export function CuriositiesSection({
                   href={artwork.articUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-ink"
                 >
                   <span>Catalog record</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -284,10 +284,10 @@ export function CuriositiesSection({
                 <button
                   type="button"
                   onClick={() => onSaveArtwork(artwork)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     savedIds.has(`art-${artwork.id}`)
                       ? 'border-lapis text-lapis bg-lapis/8'
-                      : 'border-hairline text-ink hover:bg-surface-subtle'
+                      : 'border-hairline text-ink bg-canvas hover:bg-surface-subtle'
                   }`}
                 >
                   <Bookmark className={`w-3.5 h-3.5 ${savedIds.has(`art-${artwork.id}`) ? 'fill-current' : ''}`} aria-hidden="true" />
@@ -297,18 +297,18 @@ export function CuriositiesSection({
             )}
           </div>
 
-          {/* Column 3: World Atlas (REST Countries API) */}
-          <div className="bg-surface border border-hairline rounded-md p-6 flex flex-col justify-between">
+          {/* Inspector Card 3: World Atlas (REST Countries API) */}
+          <div className="bg-surface border border-hairline rounded-2xl shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
-                <span className="text-xs font-medium text-ink-subtle">
+                <span className="text-xs font-semibold text-ink-subtle">
                   Atlas · World Geography API
                 </span>
                 <button
                   type="button"
                   onClick={onNextCountry}
                   disabled={countryLoading}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink hover:bg-surface-subtle border border-hairline rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-ink bg-canvas hover:bg-surface-subtle border border-hairline rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <RefreshCw className={`w-3 h-3 ${countryLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
                   <span>Next Nation</span>
@@ -320,11 +320,11 @@ export function CuriositiesSection({
               ) : country ? (
                 <div className={`mt-6 transition-opacity duration-150 ${countryLoading ? 'opacity-50' : 'opacity-100'}`}>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-xs text-lapis font-medium">
+                    <span className="font-mono text-xs text-lapis font-semibold">
                       {country.code} · {country.region}
                     </span>
                   </div>
-                  <h3 className="mt-2 font-serif text-3xl font-semibold text-ink leading-tight">
+                  <h3 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-tight">
                     {country.name}
                   </h3>
                   <p className="mt-1 text-xs text-ink-subtle">
@@ -334,7 +334,7 @@ export function CuriositiesSection({
                   <dl className="mt-6 divide-y divide-hairline border-y border-hairline text-sm">
                     <div className="py-2.5 flex justify-between gap-4">
                       <dt className="text-ink-subtle">Capital</dt>
-                      <dd className="font-medium text-ink text-right">{country.capital}</dd>
+                      <dd className="font-semibold text-ink text-right">{country.capital}</dd>
                     </div>
                     <div className="py-2.5 flex justify-between gap-4">
                       <dt className="text-ink-subtle">Subregion</dt>
@@ -379,7 +379,7 @@ export function CuriositiesSection({
                 <button
                   type="button"
                   onClick={() => onOpenDeepDive(country.name)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-ink cursor-pointer"
                 >
                   <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Read Wikipedia brief</span>
@@ -387,10 +387,10 @@ export function CuriositiesSection({
                 <button
                   type="button"
                   onClick={() => onSaveCountry(country)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     savedIds.has(`country-${country.code}`)
                       ? 'border-lapis text-lapis bg-lapis/8'
-                      : 'border-hairline text-ink hover:bg-surface-subtle'
+                      : 'border-hairline text-ink bg-canvas hover:bg-surface-subtle'
                   }`}
                 >
                   <Bookmark className={`w-3.5 h-3.5 ${savedIds.has(`country-${country.code}`) ? 'fill-current' : ''}`} aria-hidden="true" />

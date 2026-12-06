@@ -49,7 +49,7 @@ export default function App() {
   const [factLoading, setFactLoading] = useState(true);
   const [factError, setFactError] = useState<string | null>(null);
   const [selectedTopic, setSelectedTopic] = useState<FactTopic>('all');
-  const [isDailyMode, setIsDailyMode] = useState(true);
+  const [isDailyMode, setIsDailyMode] = useState(false);
 
   // On This Day State
   const [historyDate, setHistoryDate] = useState({ month: todayMonth, day: todayDay });
@@ -58,8 +58,8 @@ export default function App() {
   const [historyError, setHistoryError] = useState<string | null>(null);
 
   // Lexicon State
-  const [wordIndex, setWordIndex] = useState(
-    () => (todayMonth * 31 + todayDay) % CURATED_LEXICON_WORDS.length
+  const [wordIndex, setWordIndex] = useState(() =>
+    Math.floor(Math.random() * CURATED_LEXICON_WORDS.length)
   );
   const [lexicon, setLexicon] = useState<LexiconEntry | null>(null);
   const [lexiconLoading, setLexiconLoading] = useState(true);
@@ -157,16 +157,29 @@ export default function App() {
     }
   }, []);
 
-  // Initial parallel data load for the first page
+  // Initial parallel data load for the first page (fresh random discoveries on every visit/refresh)
   useEffect(() => {
-    void loadDailyFact();
+    setFactLoading(true);
+    setFactError(null);
+    fetchRandomWikipediaFact('all')
+      .then((initialFact) => {
+        setFact(initialFact);
+        setIsDailyMode(false);
+      })
+      .catch((err) => {
+        setFactError(err instanceof Error ? err.message : 'Unable to fetch random Wikipedia fact.');
+      })
+      .finally(() => setFactLoading(false));
+
     void loadHistoryForDate(todayMonth, todayDay);
-    void loadLexiconWord(CURATED_LEXICON_WORDS[(todayMonth * 31 + todayDay) % CURATED_LEXICON_WORDS.length]);
+    void loadLexiconWord(CURATED_LEXICON_WORDS[wordIndex]);
 
     fetchMuseumArtworks()
       .then((list) => {
         setArtworks(list);
-        setArtworkIndex(0);
+        if (list.length > 0) {
+          setArtworkIndex(Math.floor(Math.random() * list.length));
+        }
       })
       .catch((err) => {
         setArtworkError(err instanceof Error ? err.message : 'Unable to load museum artwork.');
@@ -177,14 +190,15 @@ export default function App() {
       .then((list) => {
         setCountries(list);
         if (list.length > 0) {
-          setCountryIndex((todayMonth * 31 + todayDay) % list.length);
+          setCountryIndex(Math.floor(Math.random() * list.length));
         }
       })
       .catch((err) => {
         setCountryError(err instanceof Error ? err.message : 'Unable to load atlas data.');
       })
       .finally(() => setCountryLoading(false));
-  }, [loadDailyFact, loadHistoryForDate, loadLexiconWord, todayDay, todayMonth]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleRandomHistoryDate = () => {
     const daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
@@ -386,10 +400,10 @@ export default function App() {
         />
       </main>
 
-      <footer className="border-t border-hairline bg-surface py-8">
+      <footer className="bg-canvas py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-subtle">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-serif text-sm font-semibold text-ink">Commonplace</span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="font-logo text-2xl leading-none text-ink">Commonplace</span>
             <span aria-hidden="true">·</span>
             <span>Wikipedia API</span>
             <span aria-hidden="true">·</span>
@@ -402,7 +416,7 @@ export default function App() {
 
           <a
             href="#top"
-            className="text-xs font-medium text-ink-muted hover:text-ink hover:underline underline-offset-4"
+            className="text-xs font-semibold text-ink-muted hover:text-ink hover:underline underline-offset-4"
           >
             Back to top
           </a>

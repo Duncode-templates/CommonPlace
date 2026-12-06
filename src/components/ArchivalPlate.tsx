@@ -7,7 +7,7 @@ interface ArchivalPlateProps {
   alt: string;
   fallbackVariant?: 'observatory' | 'cabinet';
   caption?: string;
-  aspectClassName?: string;
+  maxHeightClassName?: string;
   className?: string;
 }
 
@@ -21,7 +21,7 @@ export function ArchivalPlate({
   alt,
   fallbackVariant = 'observatory',
   caption,
-  aspectClassName = 'aspect-[4/3]',
+  maxHeightClassName = 'max-h-[480px]',
   className = '',
 }: ArchivalPlateProps) {
   const [hasError, setHasError] = useState(false);
@@ -36,7 +36,7 @@ export function ArchivalPlate({
 
   return (
     <figure className={`flex flex-col ${className}`}>
-      <div className={`relative overflow-hidden bg-surface-subtle border border-hairline rounded-md ${aspectClassName}`}>
+      <div className="relative overflow-hidden bg-surface-subtle border border-hairline rounded-xl flex items-center justify-center">
         {!fallbackFailed ? (
           <img
             src={activeSrc}
@@ -49,10 +49,10 @@ export function ArchivalPlate({
                 setFallbackFailed(true);
               }
             }}
-            className="w-full h-full object-cover transition-transform duration-300 ease-out"
+            className={`w-auto max-w-full h-auto ${maxHeightClassName} object-contain block`}
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-surface-subtle">
+          <div className="w-full py-16 flex flex-col items-center justify-center p-6 text-center bg-surface-subtle">
             <svg
               className="w-10 h-10 text-ink-subtle mb-3"
               viewBox="0 0 24 24"
@@ -65,12 +65,12 @@ export function ArchivalPlate({
               <ellipse cx="12" cy="12" rx="9" ry="3.5" />
               <line x1="12" y1="3" x2="12" y2="21" />
             </svg>
-            <p className="font-serif text-base text-ink max-w-xs">{alt}</p>
+            <p className="font-sans text-sm font-medium text-ink max-w-xs">{alt}</p>
           </div>
         )}
       </div>
       {caption && (
-        <figcaption className="mt-2.5 text-xs font-serif italic text-ink-subtle leading-relaxed">
+        <figcaption className="mt-2.5 text-xs text-ink-subtle leading-relaxed">
           {caption}
         </figcaption>
       )}
