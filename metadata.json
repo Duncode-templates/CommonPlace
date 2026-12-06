@@ -1,0 +1,6 @@
+{
+  "name": "Commonplace",
+  "description": "An open daily learning broadsheet powered by the Wikipedia API, Dictionary API, Art Institute of Chicago, and World Atlas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
