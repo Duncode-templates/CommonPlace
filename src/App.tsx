@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { BannerAdSlot, NativeAdBlock, useGlobalAdScript } from './components/AdSlot';
 import { CuriositiesSection } from './components/CuriositiesSection';
 import { FactGeneratorHero } from './components/FactGeneratorHero';
 import { NotebookSection } from './components/NotebookSection';
@@ -40,6 +41,8 @@ function readStoredNotebook(): SavedNotebookItem[] {
 }
 
 export default function App() {
+  useGlobalAdScript();
+
   const now = useMemo(() => new Date(), []);
   const todayMonth = now.getMonth() + 1;
   const todayDay = now.getDate();
@@ -335,69 +338,118 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <FactGeneratorHero
-          fact={fact}
-          isLoading={factLoading}
-          error={factError}
-          selectedTopic={selectedTopic}
-          isDailyMode={isDailyMode}
-          isSaved={isCurrentFactSaved}
-          exploredCount={exploredCount}
-          savedCount={savedItems.length}
-          todayHistorySummary={leadHistorySummary}
-          spotlightWord={lexicon ? { word: lexicon.word, phonetic: lexicon.phonetic } : undefined}
-          spotlightCountry={
-            currentCountry
-              ? { name: currentCountry.name, population: currentCountry.population }
-              : undefined
-          }
-          onSelectTopic={setSelectedTopic}
-          onGenerateRandom={handleGenerateRandomFact}
-          onResetToDaily={loadDailyFact}
-          onOpenDeepDive={handleOpenDeepDive}
-          onToggleSave={handleToggleSaveFact}
-        />
+        {/* Top responsive leaderboard */}
+        <div className="bg-canvas pt-4 pb-2 border-b border-hairline">
+          <div className="hidden md:flex justify-center">
+            <BannerAdSlot adKey="801b860778b747a59dfae6a947c40244" width={728} height={90} />
+          </div>
+          <div className="flex md:hidden justify-center">
+            <BannerAdSlot adKey="9a973538de7914d04c7931d564032dc6" width={320} height={50} />
+          </div>
+        </div>
 
-        <OnThisDaySection
-          month={historyDate.month}
-          day={historyDate.day}
-          events={historyEvents}
-          isLoading={historyLoading}
-          error={historyError}
-          savedIds={savedIdSet}
-          onResetToday={() => void loadHistoryForDate(todayMonth, todayDay)}
-          onRandomDate={handleRandomHistoryDate}
-          onOpenDeepDive={handleOpenDeepDive}
-          onSaveEvent={handleSaveEvent}
-        />
+        {/* Desktop side skyscrapers flanking main content on wide screens */}
+        <div className="relative">
+          <aside
+            aria-label="Left advertisement"
+            className="hidden 2xl:flex fixed left-4 top-24 z-20"
+          >
+            <BannerAdSlot adKey="c170f2c7a40a9d878dfa99a6d2f44d98" width={160} height={600} />
+          </aside>
 
-        <CuriositiesSection
-          lexicon={lexicon}
-          lexiconLoading={lexiconLoading}
-          lexiconError={lexiconError}
-          artwork={currentArtwork}
-          artworkLoading={artworkLoading}
-          artworkError={artworkError}
-          country={currentCountry}
-          countryLoading={countryLoading}
-          countryError={countryError}
-          savedIds={savedIdSet}
-          onNextWord={handleNextWord}
-          onLookupWord={handleLookupWord}
-          onNextArtwork={handleNextArtwork}
-          onNextCountry={handleNextCountry}
-          onOpenDeepDive={handleOpenDeepDive}
-          onSaveWord={handleSaveWord}
-          onSaveArtwork={handleSaveArtwork}
-          onSaveCountry={handleSaveCountry}
-        />
+          <aside
+            aria-label="Right advertisement"
+            className="hidden 2xl:flex fixed right-4 top-24 z-20"
+          >
+            <BannerAdSlot adKey="c170f2c7a40a9d878dfa99a6d2f44d98" width={160} height={600} />
+          </aside>
 
-        <NotebookSection
-          items={savedItems}
-          onRemove={(id) => setSavedItems((prev) => prev.filter((item) => item.id !== id))}
-          onClearAll={() => setSavedItems([])}
-          onOpenDeepDive={handleOpenDeepDive}
-        />
+          <FactGeneratorHero
+            fact={fact}
+            isLoading={factLoading}
+            error={factError}
+            selectedTopic={selectedTopic}
+            isDailyMode={isDailyMode}
+            isSaved={isCurrentFactSaved}
+            exploredCount={exploredCount}
+            savedCount={savedItems.length}
+            todayHistorySummary={leadHistorySummary}
+            spotlightWord={lexicon ? { word: lexicon.word, phonetic: lexicon.phonetic } : undefined}
+            spotlightCountry={
+              currentCountry
+                ? { name: currentCountry.name, population: currentCountry.population }
+                : undefined
+            }
+            onSelectTopic={setSelectedTopic}
+            onGenerateRandom={handleGenerateRandomFact}
+            onResetToDaily={loadDailyFact}
+            onOpenDeepDive={handleOpenDeepDive}
+            onToggleSave={handleToggleSaveFact}
+          />
+
+          <div className="bg-canvas border-b border-hairline">
+            <NativeAdBlock />
+          </div>
+
+          <OnThisDaySection
+            month={historyDate.month}
+            day={historyDate.day}
+            events={historyEvents}
+            isLoading={historyLoading}
+            error={historyError}
+            savedIds={savedIdSet}
+            onResetToday={() => void loadHistoryForDate(todayMonth, todayDay)}
+            onRandomDate={handleRandomHistoryDate}
+            onOpenDeepDive={handleOpenDeepDive}
+            onSaveEvent={handleSaveEvent}
+          />
+
+          <div className="bg-canvas py-5 border-b border-hairline">
+            <div className="hidden md:flex justify-center">
+              <BannerAdSlot adKey="801b860778b747a59dfae6a947c40244" width={728} height={90} />
+            </div>
+            <div className="flex md:hidden justify-center">
+              <BannerAdSlot adKey="9a973538de7914d04c7931d564032dc6" width={320} height={50} />
+            </div>
+          </div>
+
+          <CuriositiesSection
+            lexicon={lexicon}
+            lexiconLoading={lexiconLoading}
+            lexiconError={lexiconError}
+            artwork={currentArtwork}
+            artworkLoading={artworkLoading}
+            artworkError={artworkError}
+            country={currentCountry}
+            countryLoading={countryLoading}
+            countryError={countryError}
+            savedIds={savedIdSet}
+            onNextWord={handleNextWord}
+            onLookupWord={handleLookupWord}
+            onNextArtwork={handleNextArtwork}
+            onNextCountry={handleNextCountry}
+            onOpenDeepDive={handleOpenDeepDive}
+            onSaveWord={handleSaveWord}
+            onSaveArtwork={handleSaveArtwork}
+            onSaveCountry={handleSaveCountry}
+          />
+
+          <div className="bg-surface py-5 border-b border-hairline">
+            <div className="hidden md:flex justify-center">
+              <BannerAdSlot adKey="801b860778b747a59dfae6a947c40244" width={728} height={90} />
+            </div>
+            <div className="flex md:hidden justify-center">
+              <BannerAdSlot adKey="9a973538de7914d04c7931d564032dc6" width={320} height={50} />
+            </div>
+          </div>
+
+          <NotebookSection
+            items={savedItems}
+            onRemove={(id) => setSavedItems((prev) => prev.filter((item) => item.id !== id))}
+            onClearAll={() => setSavedItems([])}
+            onOpenDeepDive={handleOpenDeepDive}
+          />
+        </div>
       </main>
 
       <footer className="bg-canvas py-8">
