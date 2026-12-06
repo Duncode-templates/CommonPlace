@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import observatoryPlate from '../assets/images/editorial_observatory_plate_1796572351016.jpg';
+import cabinetPlate from '../assets/images/cabinet_curiosities_plate_1796572351082.jpg';
 
 interface ArchivalPlateProps {
   src?: string;
@@ -10,8 +12,8 @@ interface ArchivalPlateProps {
 }
 
 const FALLBACK_ASSETS: Record<'observatory' | 'cabinet', string> = {
-  observatory: '/src/assets/images/editorial_observatory_plate_1796572351016.jpg',
-  cabinet: '/src/assets/images/cabinet_curiosities_plate_1796572351082.jpg',
+  observatory: observatoryPlate,
+  cabinet: cabinetPlate,
 };
 
 export function ArchivalPlate({
